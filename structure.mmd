@@ -1,0 +1,38 @@
+classDiagram
+
+class Frontend{
+    String response
+    getTopic()
+    sendResponse()
+    showCorrections()
+    showMark()
+}
+
+class Api{
+    getTopic()
+    submitResponse()
+    getTest()
+}
+
+class Agent{
+    String topic
+    generateRandomTopic()
+    evaluateResponse(response)
+}
+
+class Test{
+    String topic
+    String response
+    Correction[] corrections
+    int mark
+}
+
+class Correction{
+    String correction
+    int indexOfCorrection
+}
+
+Frontend --> Api
+Api --> Agent
+Agent --> Test
+Test --> Correction
